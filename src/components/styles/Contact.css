@@ -1,0 +1,329 @@
+/* MINIMAL CONTACT SECTION - Replace your Contact.css with this */
+
+#contact {
+  text-align: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  padding: 2.5rem 5% 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated energy field background */
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+  animation: energyPulse 8s ease infinite;
+  pointer-events: none;
+}
+
+@keyframes energyPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Floating particles */
+#contact::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle, rgba(0, 212, 255, 0.4) 2px, transparent 2px),
+    radial-gradient(circle, rgba(168, 85, 247, 0.4) 2px, transparent 2px);
+  background-size: 100px 100px, 150px 150px;
+  background-position: 0 0, 40px 60px;
+  animation: particleDrift 30s linear infinite;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+@keyframes particleDrift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(100px, 100px); }
+}
+
+#contact h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: textGradientShift 3s ease infinite;
+  position: relative;
+  z-index: 1;
+  letter-spacing: -1px;
+}
+
+@keyframes textGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+#contact h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #a855f7, #ec4899);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6),
+              0 0 40px rgba(168, 85, 247, 0.4);
+  animation: underlinePulse 2s ease infinite;
+}
+
+@keyframes underlinePulse {
+  0%, 100% {
+    width: 70px;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  }
+  50% {
+    width: 90px;
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+  }
+}
+
+#contact p {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  color: #cbd5e1;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Contact Button */
+#contact .btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #00d4ff, #a855f7);
+  color: #fff;
+  padding: 0.7rem 1.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4),
+              0 0 30px rgba(168, 85, 247, 0.3);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 1s ease 0.4s both, buttonFloat 3s ease infinite;
+}
+
+@keyframes buttonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Animated gradient border */
+#contact .btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(45deg, #00d4ff, #a855f7, #ec4899, #00d4ff);
+  background-size: 300% 300%;
+  border-radius: 10px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s;
+  animation: borderRotate 4s linear infinite;
+}
+
+@keyframes borderRotate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+#contact .btn:hover::before {
+  opacity: 1;
+}
+
+/* Shine sweep effect */
+#contact .btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  transition: transform 0.8s;
+}
+
+#contact .btn:hover::after {
+  transform: translateX(50%) translateY(50%) rotate(45deg);
+}
+
+#contact .btn:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.6),
+              0 0 60px rgba(168, 85, 247, 0.5),
+              0 0 80px rgba(236, 72, 153, 0.4);
+  background: linear-gradient(135deg, #00d4ff, #ec4899);
+}
+
+#contact .btn:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Email and social links container */
+.contact-info {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.contact-link:hover::before {
+  transform: translateX(100%);
+}
+
+.contact-link:hover {
+  border-color: rgba(0, 212, 255, 0.8);
+  color: #00d4ff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3),
+              0 0 40px rgba(168, 85, 247, 0.2);
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.contact-icon {
+  font-size: 1.1rem;
+  transition: transform 0.4s;
+}
+
+.contact-link:hover .contact-icon {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  #contact {
+    padding: 2rem 5% 1.5rem;
+  }
+
+  #contact h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  #contact p {
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  #contact .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  .contact-info {
+    gap: 0.85rem;
+  }
+
+  .contact-link {
+    padding: 0.55rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #contact {
+    padding: 1.75rem 4% 1.25rem;
+  }
+
+  #contact h2 {
+    font-size: 1.25rem;
+  }
+
+  #contact p {
+    font-size: 0.8rem;
+  }
+
+  #contact .btn {
+    padding: 0.55rem 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .contact-link {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.75rem;
+  }
+
+  .contact-icon {
+    font-size: 1rem;
+  }
+}

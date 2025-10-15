@@ -1,0 +1,113 @@
+/* Add these styles to your existing Navbar.css */
+
+/* Active Section Indicator Styles */
+.navbar a.active {
+  color: #00d4ff;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.8),
+               0 0 30px rgba(0, 212, 255, 0.4);
+}
+
+/* Active underline - always visible */
+.navbar a.active::before {
+  width: 100%;
+  background: linear-gradient(90deg, #00d4ff, #a855f7, #ec4899);
+  box-shadow: 0 0 10px #00d4ff, 
+              0 0 20px #00d4ff, 
+              0 0 30px #a855f7;
+  animation: activeGlow 2s ease-in-out infinite;
+}
+
+@keyframes activeGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 15px #a855f7, 0 0 30px #a855f7, 0 0 40px #ec4899;
+    opacity: 0.8;
+  }
+}
+
+/* Active background glow */
+.navbar a.active::after {
+  opacity: 1;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.25) 0%, transparent 70%);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* Removed pulsing dot indicator */
+.navbar a.active {
+  position: relative;
+}
+
+/* Top indicator bar for active section */
+.navbar li {
+  position: relative;
+}
+
+.navbar li:has(a.active)::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00d4ff, #a855f7, #ec4899);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 2px 15px rgba(0, 212, 255, 0.6);
+  animation: topBarSlide 0.5s ease-out;
+}
+
+@keyframes topBarSlide {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Override hover effects when active */
+.navbar a.active:hover {
+  transform: translateY(-2px);
+  color: #00d4ff;
+}
+
+/* Particle effect around active link (subtle) */
+.navbar a.active {
+  animation: subtleShake 3s ease-in-out infinite;
+}
+
+@keyframes subtleShake {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+/* Responsive adjustments for active state */
+@media (max-width: 768px) {
+  .navbar li:has(a.active)::after {
+    top: -8px;
+    height: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Mobile responsive styles */
+}
